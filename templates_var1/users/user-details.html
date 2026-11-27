@@ -24,6 +24,12 @@
                 <p class="profile-description">
                     {{ user.about|default:"Описание профиля пока не добавлено." }}
                 </p>
+                <div class="profile-skills">
+                    <h4>Навыки</h4>
+                    <p class="profile-description">
+                        {{ user.skills|default:"Навыки пока не добавлены."|linebreaksbr }}
+                    </p>
+                </div>
                 <div class="profile-contacts">
                     {% if user.email %}
                     <span>{% include 'includes/svg/email.html' %} {{ user.email }}</span>

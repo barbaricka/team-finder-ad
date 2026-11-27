@@ -71,7 +71,15 @@ class ProfileEditForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ("name", "surname", "avatar", "about", "phone", "github_url")
+        fields = ("name", "surname", "avatar", "about", "phone", "github_url", "skills")
+
+        widgets = {
+            'skills': forms.Textarea(attrs={
+                'rows': 4,
+                'placeholder': 'Например: Python, Django, PostgreSQL, Docker, Git',
+            }),
+        }
+        labels = {'skills': 'Навыки'}
 
     def clean_avatar(self):
         avatar = self.cleaned_data.get("avatar")
